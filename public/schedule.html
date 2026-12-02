@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Запись — Рядом</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <header class="wrap topbar">
+            <a class="logo" href="/">рядом<b>.</b>
+            </a>
+            <nav class="nav">
+                <a href="/psychologists.html">Психологи</a>
+                <a href="/support.html">Поддержка</a>
+                <a href="/schedule.html">Запись</a>
+                <a href="/account.html">Кабинет</a>
+                <a href="/login.html">Войти</a>
+            </nav>
+        </header>
+        <main class="wrap page">
+            <span class="eyebrow">консультации</span>
+            <h1 class="page-title">Выбери удобное время</h1>
+            <p class="muted">Для записи войди в аккаунт. Сначала выбери психолога, затем свободный интервал.</p>
+            <section class="card" style="max-width:700px;margin-top:25px">
+                <form id="bookingForm" class="form">
+                    <div class="field">
+                        <label>Психолог</label>
+                        <select id="psychologistSelect" required>
+                            <option value="">Загрузка списка…</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Свободное время</label>
+                        <select id="slotSelect" required>
+                            <option value="">Сначала выбери психолога</option>
+                        </select>
+                    </div>
+                    <button>Записаться</button>
+                    <div id="bookingResult" aria-live="polite">
+
+                    </div>
+                </form>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="wrap row">
+                <span>© 2026 Рядом — пространство бережной поддержки</span>
+                <span>Вы не обязаны справляться в одиночку</span>
+            </div>
+        </footer>
+        <a class="chat-fab" href="/chat.html" aria-label="Открыть чат" title="Перейти в онлайн-чат">
+
+        </a>
+        <script src="/js/schedule.js">
+
+        </script>
+        <script src="/js/common.js">
+
+        </script>
+        </body>
+        </html>

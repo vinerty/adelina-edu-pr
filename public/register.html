@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Регистрация — Рядом</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <header class="wrap topbar">
+            <a class="logo" href="/">рядом<b>
+                </b>
+            </a>
+            <nav class="nav">
+                <a href="/psychologists.html">Психологи</a>
+                <a href="/support.html">Поддержка</a>
+                <a href="/schedule.html">Запись</a>
+                <a href="/account.html">Кабинет</a>
+                <a href="/login.html">Войти</a>
+            </nav>
+        </header>
+        <main class="wrap page">
+            <section class="card" style="max-width:500px;margin:35px auto">
+                <span class="eyebrow">создать аккаунт</span>
+                <h1 class="page-title">Регистрация</h1>
+                <form id="registerForm" class="form">
+                    <div class="field">
+                        <label>Имя</label>
+                        <input name="name" required maxlength="120">
+                    </div>
+                    <div class="field">
+                        <label>Электронная почта</label>
+                        <input name="email" type="email" maxlength="180" required></div>
+                        <div class="field">
+                            <label>Пароль (не менее 8 символов)</label>
+                            <input name="password" type="password" minlength="8" maxlength="128" required>
+                        </div>
+                        <button>Создать аккаунт</button>
+                        <div id="authResult">
+
+                        </div>
+                    </form>
+                    <p class="muted">Уже зарегистрирован? 
+                        <a href="/login.html" style="color:#7162c4">Войти</a>
+                    </p>
+                </section>
+            </main>
+            <footer class="footer">
+                <div class="wrap row">
+                    <span>© 2026 Рядом — пространство бережной поддержки</span>
+                    <span>Вы не обязаны справляться в одиночку</span>
+                </div>
+            </footer>
+            <a class="chat-fab" href="/chat.html" aria-label="Открыть чат" title="Перейти в онлайн-чат">
+
+            </a><script src="/js/auth.js">
+
+            </script>
+            1<script src="/js/common.js">
+
+            </script>
+            </body>
+            </html>

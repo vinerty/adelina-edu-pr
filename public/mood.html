@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Палитра настроения — Рядом</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px 18px;
+  background: #101014;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+.back {
+  display: inline-block;
+  color: #d47b87;
+  text-decoration: none;
+  margin-bottom: 35px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a5a5b0;
+  line-height: 1.6;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.mood {
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 20px 10px;
+  min-height: 125px;
+  cursor: pointer;
+  color: #17171a;
+  font-size: 16px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.mood:hover {
+  transform: translateY(-5px);
+}
+
+.mood.selected {
+  border-color: white;
+  box-shadow: 0 0 25px #ffffff35;
+  transform: scale(1.04);
+}
+
+.mood span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.yellow { background: #E9C46A; }
+.blue { background: #7299D4; }
+.purple { background: #9B88C4; }
+.red { background: #D87878; }
+.gray { background: #B5B5B5; }
+.green { background: #79A98B; }
+
+.result {
+  margin-top: 30px;
+  padding: 28px;
+  border-radius: 20px;
+  background: #1d1b22;
+  border: 1px solid #39313c;
+  display: none;
+  animation: appear .4s ease;
+}
+
+.result.show {
+  display: block;
+}
+
+.result h2 {
+  margin-top: 0;
+  color: #f0b1bb;
+}
+
+.result p {
+  color: #d0cbd2;
+  line-height: 1.7;
+}
+
+.advice {
+  margin-top: 18px;
+  padding: 17px;
+  background: #30242b;
+  border-radius: 13px;
+  color: #f0c3ca;
+  line-height: 1.6;
+}
+
+.reset {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid #a83c4b;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #777783;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 480px) {
+  .palette {
+    gap: 9px;
+  }
+
+  .mood {
+    min-height: 105px;
+    font-size: 14px;
+    padding: 12px 5px;
+  }
+
+  .result {
+    padding: 20px;
+  }
+}
+
+.music-player {
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(120deg,#34202b,#211d29);
+  border: 1px solid #75404e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.music-info span {
+  color: #df8997;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.music-info h3 {
+  margin: 10px 0 5px;
+}
+
+.music-info p {
+  margin: 0;
+  color: #aaaab5;
+  font-size: 13px;
+}
+
+#musicButton {
+  background: #a83c4b;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#musicButton:hover {
+  background: #c45162;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="back" href="index.html">← На главную</a>
+
+<header>
+  <h1>Палитра настроения</h1>
+  <p class="subtitle">
+    Иногда сложно описать своё состояние словами.
+    Попробуй выбрать цвет, который отражает твой сегодняшний день.
+  </p>
+</header>
+
+<div class="palette">
+
+<button class="mood yellow" data-mood="joy">
+  <span></span>Радость
+</button>
+
+<button class="mood blue" data-mood="calm">
+  <span></span>Спокойствие
+</button>
+
+<button class="mood purple" data-mood="sad">
+  <span></span>Грусть
+</button>
+
+<button class="mood red" data-mood="anxiety">
+  <span></span>Тревога
+</button>
+
+<button class="mood gray" data-mood="tired">
+  <span></span>Усталость
+</button>
+
+<button class="mood green" data-mood="hope">
+  <span></span>Надежда
+</button>
+
+</div>
+
+<section class="result" id="result" aria-live="polite">
+  <h2 id="resultTitle"></h2>
+  <p id="resultText"></p>
+  <div class="advice" id="resultAdvice"></div>
+
+  <div class="music-player">
+    <div class="music-info">
+      <span>♫ ТВОЯ МУЗЫКА</span>
+      <h3 id="musicTitle">Мелодия настроения</h3>
+      <p id="musicDescription">Выбери настроение, чтобы услышать мелодию</p>
+    </div>
+
+    <button id="musicButton" type="button">
+      ▶ Слушать
+    </button>
+  </div>
+
+  <button class="reset" id="reset">Выбрать другой цвет</button>
+</section>
+
+<footer>
+  Любые эмоции имеют право быть.
+  Не нужно заставлять себя чувствовать что-то другое.
+  <br>Если тебе нужна поддержка, ты можешь обратиться к психологу.
+</footer>
+
+</div>
+
+<script>
+const moods = {
+  joy: {
+    title: 'Твой день наполнен радостью ☀',
+    text: 'Похоже, сегодня в твоём настроении есть место для света и приятных моментов. Позволь себе насладиться этим состоянием.',
+    advice: 'Попробуй сохранить приятное воспоминание о сегодняшнем дне. Запиши, что именно сделало тебя счастливее.'
+  },
+
+  calm: {
+    title: 'В твоей душе спокойствие ☁',
+    text: 'Спокойствие — это возможность немного замедлиться и почувствовать себя здесь и сейчас.',
+    advice: 'Выдели немного времени для себя: почитай книгу, прогуляйся или просто отдохни.'
+  },
+
+  sad: {
+    title: 'Сегодня немного грустно ☂',
+    text: 'Грусть — естественная эмоция. Не нужно ругать себя за неё или притворяться, что всё хорошо.',
+    advice: 'Позволь себе прожить это чувство. Возможно, тебе поможет разговор с близким человеком.'
+  },
+
+  anxiety: {
+    title: 'Похоже, ты чем-то обеспокоен ♡',
+    text: 'Когда мыслей слишком много, бывает трудно расслабиться. Ты не обязан решать всё одновременно.',
+    advice: 'Попробуй записать, что именно тебя беспокоит, и выделить один небольшой шаг, который можно сделать сейчас.'
+  },
+
+  tired: {
+    title: 'Тебе нужен отдых ☾',
+    text: 'Усталость — сигнал о том, что твоим силам нужно восстановление. Не обязательно быть продуктивным каждую минуту.',
+    advice: 'Попробуй немного отдохнуть, отложить необязательные дела и уделить время себе.'
+  },
+
+  hope: {
+    title: 'В тебе есть надежда ✿',
+    text: 'Даже небольшая вера в лучшее может стать началом перемен. Цени свои маленькие шаги.',
+    advice: 'Вспомни одну цель, к которой хочешь приблизиться, и подумай, какой маленький шаг можешь сделать сегодня.'
+  }
+};
+
+
+const musicTracks = {
+  joy: {
+    title: 'Солнечный день',
+    description: 'Лёгкая позитивная мелодия',
+    notes: [523, 659, 784, 659, 587, 698, 880, 784],
+    wave: 'sine',
+    tempo: 380
+  },
+
+  calm: {
+    title: 'Тишина внутри',
+    description: 'Спокойная мелодия',
+    notes: [261, 329, 392, 329, 293, 349, 440, 392],
+    wave: 'sine',
+    tempo: 850
+  },
+
+  sad: {
+    title: 'Тихий вечер',
+    description: 'Нежная меланхоличная мелодия',
+    notes: [392, 349, 329, 261, 293, 329, 261, 220],
+    wave: 'triangle',
+    tempo: 750
+  },
+
+  anxiety: {
+    title: 'Всё будет хорошо',
+    description: 'Мягкие успокаивающие звуки',
+    notes: [261, 293, 329, 392, 329, 293, 261, 293],
+    wave: 'sine',
+    tempo: 950
+  },
+
+  tired: {
+    title: 'Медленный ритм',
+    description: 'Расслабленная мелодия',
+    notes: [220, 261, 329, 293, 220, 261, 349, 293],
+    wave: 'triangle',
+    tempo: 700
+  },
+
+  hope: {
+    title: 'Новый рассвет',
+    description: 'Светлая вдохновляющая мелодия',
+    notes: [392, 440, 523, 587, 523, 659, 587, 784],
+    wave: 'sine',
+    tempo: 500
+  }
+};
+
+const buttons = document.querySelectorAll('.mood');
+const result = document.getElementById('result');
+const musicButton = document.getElementById('musicButton');
+
+let audioContext = null;
+let musicInterval = null;
+let currentTrack = null;
+let noteIndex = 0;
+let playing = false;
+let activeOscillators = [];
+
+
+function playNote(frequency, wave) {
+  if (!audioContext || !playing) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = wave;
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0, audioContext.currentTime);
+  gain.gain.linearRampToValueAtTime(
+    0.09,
+    audioContext.currentTime + 0.08
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + 0.65
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.7);
+
+  activeOscillators.push(oscillator);
+
+  oscillator.onended = () => {
+    activeOscillators = activeOscillators.filter(
+      item => item !== oscillator
+    );
+  };
+}
+
+
+function musicStep() {
+  if (!currentTrack || !playing) return;
+
+  const notes = currentTrack.notes;
+  const frequency = notes[noteIndex % notes.length];
+
+  playNote(frequency, currentTrack.wave);
+  noteIndex++;
+}
+  
+
+async function startMusic() {
+  if (!currentTrack) return;
+
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  await audioContext.resume();
+  
+  playing = true;
+  musicButton.textContent = 'Ⅱ Пауза';
+
+  musicStep();
+
+  musicInterval = setInterval(
+    musicStep,
+    currentTrack.tempo
+  );
+}
+
+
+function stopMusic() {
+  playing = false;
+
+  clearInterval(musicInterval);
+  musicInterval = null;
+
+  activeOscillators.forEach(oscillator => {
+    try {
+      oscillator.stop();
+    } catch (error) {}
+  });
+
+  activeOscillators = [];
+
+  musicButton.textContent = '▶ Слушать';
+}
+
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const mood = moods[button.dataset.mood];
+
+  
+    stopMusic();
+
+    
+    currentTrack = musicTracks[button.dataset.mood];
+    noteIndex = 0;
+
+    document.getElementById('musicTitle').textContent =
+      currentTrack.title;
+
+    document.getElementById('musicDescription').textContent =
+      currentTrack.description;
+
+    buttons.forEach(item => item.classList.remove('selected'));
+    button.classList.add('selected');
+
+    document.getElementById('resultTitle').textContent = mood.title;
+    document.getElementById('resultText').textContent = mood.text;
+    document.getElementById('resultAdvice').textContent = mood.advice;
+
+    result.classList.remove('show');
+    void result.offsetWidth;
+    result.classList.add('show');
+
+    result.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest'   
+    });
+  });
+});
+
+
+musicButton.addEventListener('click', async () => {
+  if (!currentTrack) return;
+
+  if (playing) {
+    stopMusic();
+  } else {
+    await startMusic();
+  }
+});
+
+
+document.getElementById('reset').addEventListener('click', () => {
+  stopMusic();
+  currentTrack = null;
+  noteIndex = 0;
+
+  buttons.forEach(item => item.classList.remove('selected'));
+  result.classList.remove('show');
+});
+</script>
+
+</body>
+</html>
+ 

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Анонимная поддержка — Рядом</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <header class="wrap topbar">
+            <a class="logo" href="/">рядом<b>.</b>
+            </a>
+            <nav class="nav">
+                <a href="/psychologists.html">Психологи</a>
+                <a href="/support.html">Поддержка</a>
+                <a href="/schedule.html">Запись</a>
+                <a href="/account.html">Кабинет</a>
+                <a href="/login.html">Войти</a>
+            </nav>
+        </header>
+        <main class="wrap page">
+            <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start">
+                <section>
+                    <span class="eyebrow">можно анонимно</span>
+                    <h1 class="page-title">Расскажи, что происходит</h1>
+                    <p class="muted">Регистрация не нужна. Напиши сообщение длиной от 10 до 2000 символов. После отправки появится код для проверки статуса обращения.</p>
+                    <div class="notice">Не указывай в сообщении пароли, адрес и другие данные, по которым тебя можно идентифицировать.</div>
+                    <form id="supportForm" class="form">
+                        <div class="field">
+                            <label>Твоё сообщение</label>
+                            <textarea name="message" minlength="10" maxlength="2000" required placeholder="Я хочу поговорить о…"></textarea>
+                        </div>
+                        <button>Отправить анонимно</button>
+                        <div id="supportResult" aria-live="polite">
+
+                        </div>
+                    </form>
+                </section>
+                <section class="card">
+                    <h2>Проверить обращение</h2>
+                    <p class="muted">Введи код, который был показан после отправки сообщения.</p>
+                    <form id="statusForm" class="form">
+                        <div class="field">
+                            <label>Код обращения</label>
+                            <input name="code" required placeholder="Например, A1B2C3D4">
+                        </div>
+                        <button class="secondary">Проверить статус</button>
+                        <div id="statusResult" aria-live="polite">
+
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="wrap row">
+                <span>© 2026 Рядом — пространство бережной поддержки</span>
+                <span>Вы не обязаны справляться в одиночку</span>
+            </div>
+        </footer>
+        <a class="chat-fab" href="/chat.html" aria-label="Открыть чат" title="Перейти в онлайн-чат"></a>
+        <script src="/js/support.js">
+
+        </script>
+        <script src="/js/common.js"></script>
+    </body>
+    </html>

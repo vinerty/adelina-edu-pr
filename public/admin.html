@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Администрирование — Рядом</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="wrap topbar">
+        <a class="logo" href="/">рядом<b>
+            </b>
+        </a>
+        <nav class="nav">
+            <a href="/psychologists.html">Психологи</a>
+            <a href="/support.html">Поддержка</a>
+            <a href="/schedule.html">Запись</a>
+            <a href="/account.html">Кабинет</a>
+            <a href="/login.html">Войти</a>
+        </nav>
+    </header>
+    <main class="wrap page">
+        <span class="eyebrow">управление платформой</span>
+        <h1 class="page-title">Панель администратора</h1>
+        <div id="stats" class="grid">
+            <div class="card">Загрузка статистики…</div>
+        </div>
+        <section class="section">
+            <h2>Пользователи</h2>
+            <div id="users" class="table-wrap"></div>
+        </section>
+        <section class="section">
+            <h2>Добавить психолога</h2>
+            <form id="psychologistForm" class="card form" style="max-width:760px">
+                <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+                    <div class="field"><label>Имя специалиста</label><input name="name" required minlength="2" maxlength="120"></div>
+                    <div class="field"><label>Электронная почта для входа</label><input name="email" type="email" required maxlength="180"></div>
+                    <div class="field"><label>Пароль для входа</label><input name="password" type="password" required minlength="8" maxlength="128"></div>
+                    <div class="field"><label>Специализация</label><input name="specialization" required minlength="2" maxlength="120"></div>
+                    <div class="field"><label>Опыт работы (лет)</label><input name="experience" type="number" min="0" max="60" value="1" required></div>
+                    <div class="field"><label>Стоимость консультации (₽)</label><input name="price" type="number" min="0" max="1000000" value="0" required></div>
+                </div>
+                <div class="field"><label>Описание (до 1000 символов)</label><textarea name="description" maxlength="1000" rows="4"></textarea></div>
+                <button type="submit">Добавить психолога</button>
+                <div id="psychologistResult" aria-live="polite"></div>
+            </form>
+        </section>
+        <section class="section">
+            <h2>Записи на консультации</h2>
+            <div id="appointments" class="table-wrap">
+
+            </div>
+        </section>
+        <section class="section">
+            <h2>Анонимные обращения</h2>
+            <p class="muted">Ответ администратора будет показан пользователю при проверке кода обращения.</p>
+            <div id="requests" class="table-wrap"></div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap row">
+            <span>© 2026 Рядом — пространство бережной поддержки</span>
+            <span>Вы не обязаны справляться в одиночку</span>
+        </div>
+    </footer>
+    <a class="chat-fab" href="/chat.html" aria-label="Открыть чат" title="Перейти в онлайн-чат">
+        </a>
+        <script src="/js/admin.js">
+
+        </script>
+        <script src="/js/common.js"></script>
+    </body>
+    </html>

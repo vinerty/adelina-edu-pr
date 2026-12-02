@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Онлайн-чат — Рядом</title>
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/chat.css">
+    </head>
+    <body>
+        <header class="wrap topbar">
+            <a class="logo" href="/">рядом<b>
+
+            </b>
+        </a>
+        <nav class="nav">
+            <a href="/psychologists.html">Психологи</a>
+            <a href="/support.html">Поддержка</a>
+            <a href="/schedule.html">Запись</a>
+            <a href="/account.html">Кабинет</a>
+            <a href="/login.html">Войти</a>
+        </nav>
+    </header>
+    <main class="wrap page">
+        <span class="eyebrow">личное общение</span>
+        <h1 class="page-title">Твой чат</h1>
+        <p class="muted">Переписка доступна участникам назначенной консультации. Для начала общения войди в аккаунт.</p>
+        <div class="chat-layout" style="margin-top:25px">
+            <aside class="chat-list">
+                <h3>Диалоги</h3>
+                <div id="conversationList">
+                    <div class="empty">Загрузка диалогов…</div>
+                </div>
+            </aside>
+            <section class="chat-main">
+                <div class="chat-head" id="chatTitle">Выбери диалог</div>
+                <div class="messages" id="messages">
+                    <div class="empty">Сообщения появятся здесь</div>
+                </div>
+                <form class="chat-compose" id="messageForm">
+                    <input id="messageInput" maxlength="2000" placeholder="Напиши сообщение…" autocomplete="off" required>
+                    <button>Отправить</button>
+                </form>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="wrap row">
+            <span>© 2026 Рядом — пространство бережной поддержки</span>
+            <span>Вы не обязаны справляться в одиночку</span>
+        </div>
+    </footer>
+    <a class="chat-fab" href="/chat.html" aria-label="Открыть чат" title="Перейти в онлайн-чат">
+
+    </a>
+    <script src="/js/chat.js"></script>
+    <script src="/js/common.js"></script>
+</body>
+</html>

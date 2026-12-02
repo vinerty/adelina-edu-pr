@@ -1,0 +1,235 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Рядом — пространство психологической поддержки.">
+<title>Рядом — пространство поддержки</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.mood-feature {
+  margin-top: 25px;
+  padding: 35px;
+  border: 1px solid rgba(210,100,120,.35);
+  border-radius: 24px;
+  background: linear-gradient(120deg,#24171e,#17171c);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.mood-feature h3 {
+  font-size: clamp(24px,4vw,34px);
+  margin: 12px 0;
+}
+.mood-feature p {
+  color: #aaaab5;
+  line-height: 1.6;
+  max-width: 480px;
+}
+.mood-colors {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: 190px;
+}
+.mood-colors span {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  display: block;
+  box-shadow: 0 0 20px #ffffff16;
+}
+@media(max-width:650px) {
+  .mood-feature {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap topbar">
+<a class="logo" href="/">рядом<b>.</b></a>
+<nav class="nav" aria-label="Основная навигация">
+<a class="active" href="/">Главная</a>
+<a href="/psychologists.html">Специалисты</a>
+<a href="/support.html">Анонимно</a>
+<a href="/schedule.html">Запись</a>
+<a href="/chat.html">Онлайн-чат</a>
+<a href="/mood.html">Настроение</a>
+<a href="/login.html">Войти ↗</a>
+</nav>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+<div class="hero-copy" data-reveal>
+<span class="eyebrow">пространство бережной поддержки</span>
+<h1>Тебе не нужно проходить <span>через всё</span> одному.</h1>
+<p class="lead">Иногда достаточно одного разговора, чтобы стало немного легче. Здесь можно обратиться анонимно, найти своего психолога или продолжить общение в личном чате.</p>
+<div class="actions">
+<a class="btn" href="/support.html">Получить поддержку <span>↗</span></a>
+<a class="btn ghost" href="/psychologists.html">Выбрать специалиста</a>
+</div>
+<div class="hero-note"><i>✦</i> Без осуждения. В комфортном для тебя темпе.</div>
+<div class="stats-strip">
+<div class="stat"><strong>03</strong><span>способа получить поддержку</span></div>
+<div class="stat"><strong>24/7</strong><span>доступ к платформе</span></div>
+<div class="stat"><strong>100%</strong><span>внимание к твоим словам</span></div>
+</div>
+</div>
+<div class="hero-art" data-parallax="0.12">
+<div class="art-orbit"></div>
+<div class="art-core"></div>
+<div class="float-card float-a"><strong>♡</strong>Можно начать с малого</div>
+<div class="float-card float-b"><strong>Твой темп</strong>Твои слова. Твои границы.</div>
+<div class="float-card float-c"><strong>01 / 03</strong>Пространство доверия</div>
+</div>
+</section>
+
+<!-- НОВАЯ ФУНКЦИЯ: ПАЛИТРА НАСТРОЕНИЯ -->
+<section class="section">
+<div class="mood-feature" data-reveal>
+<div>
+<span class="eyebrow">интерактивное пространство</span>
+<h3>Какого цвета твоё настроение?</h3>
+<p>Выбери цвет, который отражает твоё состояние сегодня. Получи небольшое поддерживающее сообщение и рекомендацию.</p>
+<a class="btn" href="/mood.html">Выбрать своё настроение ↗</a>
+</div>
+<div class="mood-colors" aria-hidden="true">
+<span style="background:#E9C46A"></span>
+<span style="background:#7299D4"></span>
+<span style="background:#9B88C4"></span>
+<span style="background:#D87878"></span>
+<span style="background:#B5B5B5"></span>
+<span style="background:#79A98B"></span>
+</div>
+</div>
+</section>
+
+<section class="section" id="formats">
+<div class="section-head" data-reveal>
+<span class="eyebrow">выбери свой формат</span>
+<h2>Поддержка начинается <span class="accent">с тебя</span></h2>
+<p>Необязательно сразу знать, что именно тебе нужно. Выбери то, что сейчас кажется наиболее комфортным.</p>
+</div>
+<div class="grid">
+<article class="card" data-reveal>
+<div class="card-icon">◌</div>
+<span class="section-kicker">01 / без регистрации</span>
+<h3>Анонимное обращение</h3>
+<p>Расскажи о том, что беспокоит, без создания аккаунта. Получи индивидуальный код и возвращайся, чтобы проверить статус обращения.</p>
+<a class="pill" href="/support.html">Написать анонимно ↗</a>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">⌁</div>
+<span class="section-kicker">02 / личный диалог</span>
+<h3>Онлайн-чат</h3>
+<p>Общайся с назначенным специалистом в отдельном пространстве. Переписка доступна участникам консультации после входа.</p>
+<a class="pill" href="/chat.html">Открыть чат ↗</a>
+</article>
+<article class="card" data-reveal>
+<div class="card-icon">◷</div>
+<span class="section-kicker">03 / по расписанию</span>
+<h3>Запись к психологу</h3>
+<p>Познакомься со специалистами, посмотри свободные интервалы и выбери удобное время для консультации.</p>
+<a class="pill" href="/schedule.html">Выбрать время ↗</a>
+</article>
+</div>
+</section>
+
+<section class="section">
+<div class="feature-band">
+<div class="feature-panel" data-reveal>
+<span class="eyebrow">бережно и конфиденциально</span>
+<h2 class="page-title" style="margin-top:24px">Здесь не нужно притворяться, что всё хорошо.</h2>
+<p class="muted">Можно говорить своими словами, делать паузы и двигаться в комфортном ритме. Твоё обращение заслуживает внимания.</p>
+<a class="btn" href="/support.html">Сделать первый шаг ↗</a>
+</div>
+<div class="feature-panel" data-reveal data-parallax="0.06">
+<span class="section-kicker">НАШ ПРИНЦИП</span>
+<h2 style="font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.06em;margin:25px 0">Меньше барьеров.<br><span class="accent">Больше участия.</span></h2>
+<p class="muted">Разные форматы связи — чтобы путь к поддержке был понятным и доступным.</p>
+<div class="hero-note"><i>✦</i> Пространство, где тебя слышат</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head" data-reveal>
+<span class="eyebrow">как это работает</span>
+<h2>Три шага к <span class="accent">разговору</span></h2>
+<p>Начать можно тогда, когда будешь готов(а).</p>
+</div>
+<div class="steps">
+<article class="step" data-reveal>
+<h3>Выбери формат</h3>
+<p>Анонимное сообщение, консультация по записи или личный чат со специалистом.</p>
+</article>
+<article class="step" data-reveal>
+<h3>Расскажи о важном</h3>
+<p>Опиши ситуацию в удобной форме. Не нужно подбирать идеальные слова.</p>
+</article>
+<article class="step" data-reveal>
+<h3>Продолжи диалог</h3>
+<p>Проверь статус обращения или вернись к назначенной консультации в личном чате.</p>
+</article>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head" data-reveal>
+<span class="eyebrow">частые вопросы</span>
+<h2>Если остались <span class="accent">сомнения</span></h2>
+</div>
+<div class="faq" data-reveal>
+<details>
+<summary>Можно ли обратиться без регистрации?</summary>
+<p>Да. Для этого предусмотрена форма анонимного обращения. После отправки система выдаёт код, по которому можно проверить статус.</p>
+</details>
+<details>
+<summary>Чем анонимное обращение отличается от чата?</summary>
+<p>Анонимное обращение не требует аккаунта и проверяется по коду. Онлайн-чат предназначен для переписки клиента с назначенным психологом и требует авторизации.</p>
+</details>
+<details>
+<summary>Как записаться на консультацию?</summary>
+<p>Открой раздел записи, выбери психолога и доступный временной интервал. Для оформления записи потребуется войти в аккаунт.</p>
+</details>
+</div>
+</section>
+
+<section class="section">
+<div class="soft" data-reveal>
+<div>
+<span class="eyebrow">ты можешь начать сейчас</span>
+<h2>Не обязательно справляться со всем в одиночку.</h2>
+<p class="muted">Выбери удобный способ связаться с нами — даже маленький шаг имеет значение.</p>
+</div>
+<div class="actions">
+<a class="btn" href="/support.html">Мне нужна поддержка ↗</a>
+<a class="btn secondary" href="/psychologists.html">Посмотреть психологов</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="wrap row">
+<span>© 2026 Рядом — пространство бережной поддержки</span>
+<span>Твои чувства имеют значение</span>
+</div>
+</footer>
+
+<a class="chat-fab" href="/chat.html" aria-label="Открыть онлайн-чат" title="Перейти в онлайн-чат">✉</a>
+
+<script src="/js/common.js"></script>
+</body>
+</html>
